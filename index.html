@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flex Urban Realty: administrasi perumahan</title>
+<meta name="claude:search" content="Halaman website Flex Urban Realty, prototipe aplikasi administrasi perumahan: siteplan kavling, booking, pembayaran, dan prospek, dengan tautan ke demo.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"><style>
+:root{--bg:#eef2f0;--ink:#17302a;--line:#b9c9c2;--pri:#175c4c;--on:#fff;--card:#fff;--book:#f4c542;--sold:#e0705a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c19;--ink:#e3eee9;--line:#395249;--pri:#6cc4ab;--on:#08251d;--card:#182925;--book:#8a6c0c;--sold:#8f3a2a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101c19;--ink:#e3eee9;--line:#395249;--pri:#6cc4ab;--on:#08251d;--card:#182925;--book:#8a6c0c;--sold:#8f3a2a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:24px 18px}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.1;margin:28px 0 12px}h2{margin:44px 0 10px}
+a.btn{display:inline-block;background:var(--pri);color:var(--on);padding:12px 18px;border-radius:6px;text-decoration:none;margin:4px 8px 4px 0}
+a.alt{background:none;color:var(--pri);border:1px solid var(--pri)}
+.plan{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:28px 0;padding:8px;border:2px solid var(--ink)}
+.plan i{font-style:normal;text-align:center;padding:14px 0;background:var(--card);border:1px solid var(--line)}
+.plan .b{background:var(--book)}.plan .s{background:var(--sold)}
+.plan span{grid-column:1/-1;text-align:center;border-block:2px dashed var(--line)}
+dt{font-weight:700;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}dd{margin:0}
+footer{margin-top:48px;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px}nav a{color:var(--ink)}nav a[aria-current]{font-weight:700;color:var(--pri)}
+section[hidden]{display:none}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.box{background:var(--card);border:1px solid var(--line);padding:14px}.box h3{margin:0 0 4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}
+input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;width:100%;margin-bottom:8px}button{font:inherit;background:var(--pri);color:var(--on);border:0;border-radius:6px;padding:12px 18px}body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:980px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border:0;padding:12px 0}
+nav strong{font-size:22px;font-weight:800;margin-right:auto}nav a{text-decoration:none;font-size:14px;padding:4px 10px;border-radius:99px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+h1{font-weight:800;letter-spacing:-.03em}h2{letter-spacing:-.02em}
+a.btn,button{border-radius:99px;font-weight:700;padding:13px 22px}
+.hero{background:#0f3d33;color:#fff;border-radius:28px;padding:clamp(24px,6vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center}
+.hero h1{margin-top:0}.hero a.btn{background:#f4c542;color:#17302a}.hero a.alt{background:none;color:#fff;border-color:#fff}
+.hero .plan{border:0;background:#ffffff14;border-radius:18px;padding:14px;margin:0;transform:rotate(-3deg);gap:6px}
+.hero .plan i{color:#17302a;background:#fff;border:0;border-radius:6px;font-weight:700}.hero .plan .b{background:#f4c542}.hero .plan .s{background:#f08a72}.hero .plan span{border-color:#ffffff80}
+.hero small{display:block;margin-top:14px}
+.box{border-radius:18px;padding:22px;border-top:5px solid var(--pri)}
+ol{list-style:none;padding:0;counter-reset:a;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol li{counter-increment:a;background:var(--card);border-radius:18px;padding:18px}ol li::before{content:counter(a);display:block;font-size:34px;font-weight:800;color:var(--pri)}
+:root:root:root{--bg:#121110;--ink:#f1ece3;--line:#38332c;--pri:#c9a474;--on:#17130d;--card:#1c1a17;--book:#8f7038;--sold:#7e3f31;color-scheme:dark}
+h1,h2,h3,summary,nav strong{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}h2{font-size:32px;line-height:1.15;border-top:1px solid var(--line);padding-top:24px}h3{font-size:22px}
+nav strong{color:var(--pri);letter-spacing:.14em}
+.hero{background:radial-gradient(120% 90% at 80% 0,#5a4327,#211b14 55%,#171513);border:1px solid #c9a47455}
+.hero a.btn{background:#f1ece3;color:#17130d}.hero a.alt{background:none;color:#f1ece3}
+.word{grid-column:1/-1;font:600 clamp(68px,19vw,200px)/.85 'Cormorant Garamond',Georgia,serif;text-align:center;letter-spacing:.04em;background:linear-gradient(#f1ece3,#f1ece320);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .plan i{background:#2a251e;color:#f1ece3;border:1px solid #c9a47466}.hero .plan .b{background:#c9a474;color:#17130d}.hero .plan .s{background:#8d4636}
+.hero .plan span{border-color:#c9a47466}
+.box{border:1px solid var(--line);border-top:1px solid var(--pri);background:linear-gradient(#221f1a,#191714)}
+ol li{border:1px solid var(--line)}ol li::before{font-family:'Cormorant Garamond',serif}
+.word{font-size:clamp(36px,10vw,104px);line-height:.95}nav strong{font-size:20px;letter-spacing:.04em}</style></head><body><main><nav><strong>Flex Urban Realty</strong><a href="#beranda">Beranda</a><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav><section id="p-beranda" hidden><div class="hero"><div class="word" aria-hidden="true">FLEX URBAN<br>REALTY</div><div><h1>Tahu kavling mana yang masih bisa dijual</h1><p>Administrasi penjualan untuk developer perumahan.</p><a class="btn" href="app.html">Coba demo</a><a class="btn alt" href="#kontak">Hubungi kami</a></div><div><div class="plan" role="img" aria-label="Contoh siteplan: kavling tersedia, booking, dan terjual">
+<i class="s">A1</i><i class="s">A2</i><i class="b">A3</i><i>A4</i><i>A5</i><span>Jalan</span><i class="b">B1</i><i>B2</i><i class="s">B3</i><i>B4</i><i>B5</i></div><small>Contoh: gelap tersedia, emas booking, merah terjual.</small></div></div><h2>Alur dari prospek sampai lunas</h2><ol><li>Catat calon pembeli.</li><li>Pilih kavling dan buat booking.</li><li>Simpan SPR.</li><li>Catat pembayaran sampai lunas.</li></ol></section><section id="p-fitur" hidden><h1>Fitur</h1><h2>Bisa dicoba di demo</h2><div class="cols"><div class="box"><h3>Siteplan</h3><p>Lihat kavling tersedia, booking, dan terjual.</p></div><div class="box"><h3>Booking dan SPR</h3><p>Data pembeli langsung menjadi surat pemesanan.</p></div><div class="box"><h3>Pembayaran</h3><p>Catat setoran dan pantau sisa tagihan.</p></div><div class="box"><h3>Prospek</h3><p>Simpan calon pembeli dan status follow-up.</p></div><div class="box"><h3>Cadangan data</h3><p>Unduh dan pulihkan data demo.</p></div></div><h2>Rencana, belum tersedia</h2><div class="cols"><div class="box"><h3>SPK kontraktor</h3><p>Perintah kerja dan progres lapangan.</p></div><div class="box"><h3>Login tim</h3><p>Hak akses admin, marketing, dan pimpinan.</p></div><div class="box"><h3>Multi proyek</h3><p>Beberapa lokasi dalam satu akun.</p></div><div class="box"><h3>Keuangan dan stok</h3><p>Arus kas proyek dan material.</p></div></div></section><section id="p-harga" hidden><h1>Harga</h1><p>Flex Urban Realty belum dijual. Daftar minat untuk ikut uji coba.</p><div class="cols"><div class="box"><h3>Proyek tunggal</h3><p>Untuk satu lokasi perumahan. Harga menyusul.</p></div><div class="box"><h3>Multi proyek</h3><p>Untuk beberapa lokasi. Harga menyusul.</p></div></div><p><a class="btn" href="#kontak">Daftar minat</a></p></section><section id="p-faq" hidden><h1>Pertanyaan umum</h1><details><summary>Apakah sudah bisa dipakai untuk data asli?</summary><p>Belum. Ini prototipe tanpa login.</p></details><details><summary>Data demo disimpan di mana?</summary><p>Di browser perangkat Anda.</p></details><details><summary>Bisa dibuka dari HP?</summary><p>Bisa, lewat browser.</p></details><details><summary>Format SPR bisa disesuaikan?</summary><p>Kirimkan format Anda untuk kami pelajari.</p></details></section><section id="p-kontak" hidden><h1>Hubungi kami</h1><form id="f"><input id="n" placeholder="Nama" required><input id="p" placeholder="Nama perumahan" required><textarea id="m" placeholder="Kebutuhan Anda" rows="4"></textarea><button>Kirim lewat WhatsApp</button></form></section><footer>Flex Urban Realty masih prototipe. Jangan masukkan data pembeli asli.</footer></main><script>
+const WA='62XXXXXXXXXX',$=i=>document.getElementById(i);
+function go(){const k=$('p-'+location.hash.slice(1))?location.hash.slice(1):'beranda';
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!='p-'+k);
+document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+$('f').onsubmit=e=>{e.preventDefault();open('https://wa.me/'+WA+'?text='+encodeURIComponent(`Halo, saya ${$('n').value} dari ${$('p').value}. ${$('m').value}`),'_blank')};
+</script></body></html>

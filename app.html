@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flex Urban Realty: admin perumahan</title>
+<meta name="claude:search" content="Prototipe aplikasi admin perumahan. Kelola siteplan kavling, prospek, booking dengan surat pemesanan rumah, dan pembayaran.">
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#17302a;--line:#b9c9c2;--pri:#175c4c;--on:#fff;--free:#fff;--book:#f4c542;--sold:#e0705a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c19;--card:#182925;--ink:#e3eee9;--line:#395249;--pri:#6cc4ab;--on:#08251d;--free:#182925;--book:#8a6c0c;--sold:#8f3a2a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101c19;--card:#182925;--ink:#e3eee9;--line:#395249;--pri:#6cc4ab;--on:#08251d;--free:#182925;--book:#8a6c0c;--sold:#8f3a2a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font-size:22px;margin:0 0 8px}h2{font-size:17px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+button{cursor:pointer}button.on,button.go{background:var(--pri);color:var(--on);border-color:var(--pri)}
+form{display:grid;gap:8px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.grid button{padding:14px 0;border-radius:2px;background:var(--free)}
+.grid button.Booking{background:var(--book)}.grid button.Terjual{background:var(--sold)}.grid button.sel{outline:3px solid var(--pri)}
+.road{grid-column:1/-1;text-align:center;border-block:2px dashed var(--line);padding:4px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin:6px 0}
+@media print{nav,form,.grid,h1,button,.hide{display:none}}
+</style></head><body><main>
+<h1>Flex Urban Realty</h1><div id="stat"></div>
+<nav id="nav"></nav><div id="view"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const fresh=()=>({units:['A','B','C','D'].flatMap(b=>[1,2,3,4,5].map(n=>({id:b+n,s:'Tersedia',price:166000000,buyer:'',phone:'',dp:0,pays:[],date:''}))),leads:[]});
+let db=fresh();try{db=JSON.parse(localStorage.getItem('denah'))||db}catch{}
+let tab='Siteplan',sel=null,msg='';
+function save(){try{localStorage.setItem('denah',JSON.stringify(db))}catch{msg='Penyimpanan gagal di perangkat ini.'}draw()}
+const paid=u=>u.pays.reduce((a,p)=>a+p.n,0);
+function detail(u){
+ if(!u)return'<p>Ketuk kavling untuk melihat atau membooking.</p>';
+ if(u.s=='Tersedia')return`<form id="book"><h2>Booking kavling ${u.id}</h2>
+ <input name="buyer" placeholder="Nama pembeli" required><input name="phone" placeholder="No. WhatsApp" required>
+ <label>Harga jual (Rp)<input name="price" type="number" min="1" value="${u.price}" required></label>
+ <input name="dp" type="number" min="0" placeholder="Uang tanda jadi (Rp)" required><button class="go">Buat booking</button></form>`;
+ return`<div class="row"><h2>Surat Pemesanan Rumah: ${u.id}</h2>
+ <p>Tanggal: ${u.date}<br>Pemesan: ${e(u.buyer)} (${e(u.phone)})<br>Harga: ${rp(u.price)}<br>Tanda jadi: ${rp(u.dp)}<br>Total dibayar: ${rp(paid(u))}<br>Sisa: ${rp(u.price-paid(u))}<br>Status: ${u.s}</p>
+ <p>${u.pays.map(p=>p.d+': '+rp(p.n)).join('<br>')}</p><p>Tanda tangan pemesan: ____________<br><br>Developer: ____________</p></div>
+ <form id="pay"><input name="n" type="number" min="1" placeholder="Jumlah pembayaran (Rp)" required><button class="go">Catat pembayaran</button></form>
+ ${u.s=='Booking'?'<button data-act="sold">Tandai terjual</button> ':''}<button data-act="cancel">Batalkan booking</button>`}
+function draw(){
+ const c=s=>db.units.filter(u=>u.s==s).length;
+ $('#stat').textContent=`${c('Tersedia')} tersedia, ${c('Booking')} booking, ${c('Terjual')} terjual. Uang masuk ${rp(db.units.reduce((a,u)=>a+paid(u),0))}`;
+ $('#nav').innerHTML=['Siteplan','Prospek','Data'].map(t=>`<button data-tab="${t}" class="${t==tab?'on':''}">${t}</button>`).join('');
+ let h=msg?`<p class="row">${msg}</p>`:'';
+ if(tab=='Siteplan')h+='<div class="grid">'+db.units.map((u,i)=>`${i&&i%10==0?'<div class="road">Jalan</div>':''}<button data-id="${u.id}" class="${u.s} ${u.id==sel?'sel':''}">${u.id}</button>`).join('')+'</div><p class="hide">Putih: tersedia. Kuning: booking. Merah: terjual.</p>'+detail(db.units.find(u=>u.id==sel));
+ if(tab=='Prospek')h+=`<form id="lead"><input name="name" placeholder="Nama prospek" required><input name="phone" placeholder="No. WhatsApp" required><select name="st"><option>Baru<option>Follow-up<option>Survei lokasi<option>Deal<option>Batal</select><button class="go">Tambah prospek</button></form>`+(db.leads.map((l,i)=>`<div class="row">${e(l.name)}, ${e(l.phone)}<br><button data-next="${i}">${l.st} (ketuk untuk ubah)</button></div>`).join('')||'<p>Belum ada prospek.</p>');
+ if(tab=='Data')h+='<p>Data hanya tersimpan di browser perangkat ini. Jangan masukkan data pembeli asli selama masih prototipe.</p><p><button data-act="backup">Unduh cadangan</button></p><label>Pulihkan dari cadangan <input type="file" id="restore" accept=".json"></label><p><button data-act="reset">Hapus semua data</button></p>';
+ $('#view').innerHTML=h}
+const today=()=>new Date().toLocaleDateString('id-ID');
+let armed='';
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.form)return;const d=b.dataset,u=db.units.find(x=>x.id==sel);msg='';
+ if(d.tab){tab=d.tab;return draw()}if(d.id){sel=d.id;armed='';return draw()}
+ if(d.next){const s=['Baru','Follow-up','Survei lokasi','Deal','Batal'],l=db.leads[d.next];l.st=s[(s.indexOf(l.st)+1)%5];return save()}
+ if(d.act=='backup'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='cadangan-denah.json';a.click();return}
+ if(d.act=='sold'){u.s='Terjual';return save()}
+ if(d.act){if(armed!=d.act){armed=d.act;b.textContent='Ketuk lagi untuk konfirmasi';return}armed='';
+  if(d.act=='reset')db=fresh();else Object.assign(u,{s:'Tersedia',buyer:'',phone:'',dp:0,pays:[],date:''});save()}});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,v=Object.fromEntries(new FormData(f)),u=db.units.find(x=>x.id==sel);msg='';
+ if(f.id=='lead')db.leads.unshift(v);
+ if(f.id=='book'){if(+v.dp>+v.price){msg='Tanda jadi melebihi harga.';return draw()}Object.assign(u,{s:'Booking',buyer:v.buyer,phone:v.phone,price:+v.price,dp:+v.dp,date:today(),pays:+v.dp?[{d:today(),n:+v.dp}]:[]})}
+ if(f.id=='pay'){if(+v.n>u.price-paid(u)){msg='Pembayaran melebihi sisa tagihan.';return draw()}u.pays.push({d:today(),n:+v.n})}
+ save()});
+document.addEventListener('change',async ev=>{if(ev.target.id!='restore')return;
+ try{const x=JSON.parse(await ev.target.files[0].text(),(k,v)=>typeof v=='string'?v.replace(/[<>"&]/g,''):v);
+ if(!Array.isArray(x.units)||!Array.isArray(x.leads))throw 0;db=x;sel=null;msg='Data dipulihkan.';save()}catch{msg='File cadangan tidak valid.';draw()}});
+draw();
+</script></body></html>
